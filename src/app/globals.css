@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+:root {
+  --bg-paper: #FAF7F2;
+  --bg-ledger: #FFFFFF;
+  --bg-panel: #F3EFE6;
+  --text-ink: #1C1917;
+  --text-secondary: #57534E;
+  --border-rule: #E2DCD2;
+  --accent-teal: #0F766E;
+  --flag-ochre: #C2410C;
+  --margin-sage: #166534;
+}
+
+@theme inline {
+  --font-serif: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+html {
+  background-color: var(--bg-paper);
+  color: var(--text-ink);
+  scroll-padding-top: 76px;
+}
+
+.font-display {
+  font-family: var(--font-fraunces), Georgia, serif;
+}
+
+.font-mono-num {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tactile focus visibility for keyboard accessibility */
+*:focus-visible {
+  outline: 2px solid var(--accent-teal);
+  outline-offset: 2px;
+}
+
+/* Precision drafting range slider */
+input[type="range"].bidlens-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  background: #DFD8CC;
+  cursor: pointer;
+}
+
+input[type="range"].bidlens-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #0F766E;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 1px 3px rgba(28, 25, 23, 0.25);
+  transition: transform 150ms ease, background-color 150ms ease;
+}
+
+input[type="range"].bidlens-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.08);
+  background: #0D645D;
+}
+
+input[type="range"].bidlens-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #0F766E;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 1px 3px rgba(28, 25, 23, 0.25);
+  transition: transform 150ms ease, background-color 150ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
